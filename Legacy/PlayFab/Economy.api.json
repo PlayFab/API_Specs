@@ -4095,16 +4095,9 @@
       "className": "GetXsollaPaymentTokenRequest",
       "classNameSpace": "PlayFab.Economy.Models",
       "assembly": "PlayFab.Economy.Models",
-      "description": "The request to get an Xsolla payment token for an item",
+      "description": "The request to get an Xsolla payment token for one or more items",
       "isRequest": true,
       "properties": [
-        {
-          "name": "Amount",
-          "description": "The quantity of the item to purchase. (Default=1)",
-          "jsontype": "Number",
-          "actualtype": "int32",
-          "optional": true
-        },
         {
           "name": "CustomTags",
           "description": "The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.).",
@@ -4122,10 +4115,11 @@
           "optional": true
         },
         {
-          "name": "Item",
-          "description": "The item to purchase, identified by its AlternateId. The Type is the marketplace alternate id type and the Value is the Xsolla SKU.",
+          "name": "Items",
+          "description": "The items to purchase and their quantities.",
+          "collection": "array",
           "jsontype": "Object",
-          "actualtype": "InventoryItemReference",
+          "actualtype": "XsollaPaymentTokenItem",
           "isclass": true
         },
         {
@@ -8476,6 +8470,29 @@
           "name": "GZippedJsonLines"
         }
       ]
+    },
+    "XsollaPaymentTokenItem": {
+      "name": "XsollaPaymentTokenItem",
+      "className": "XsollaPaymentTokenItem",
+      "classNameSpace": "PlayFab.Economy.Models",
+      "assembly": "PlayFab.Economy.Models",
+      "description": "An item and quantity to purchase through Xsolla",
+      "properties": [
+        {
+          "name": "Amount",
+          "description": "The quantity of the item to purchase. (Default=1)",
+          "jsontype": "Number",
+          "actualtype": "int32",
+          "optional": true
+        },
+        {
+          "name": "Item",
+          "description": "The item to purchase, identified by its AlternateId. The Type is the marketplace alternate id type and the Value is the Xsolla SKU.",
+          "jsontype": "Object",
+          "actualtype": "InventoryItemReference",
+          "isclass": true
+        }
+      ]
     }
   },
   "subgroups": [
@@ -9316,7 +9333,7 @@
       "auth": "EntityToken",
       "method": "POST",
       "request": "GetXsollaPaymentTokenRequest",
-      "requestExample": "{\n  \"Item\": {\n    \"AlternateId\": {\n      \"Type\": \"Xsolla\",\n      \"Value\": \"gold_pack_100\"\n    }\n  },\n  \"Amount\": 1,\n  \"ReturnUrl\": \"https://example.com/return\"\n}",
+      "requestExample": "{\n  \"Items\": [\n    {\n      \"Item\": {\n        \"AlternateId\": {\n          \"Type\": \"Xsolla\",\n          \"Value\": \"gold_pack_100\"\n        }\n      },\n      \"Amount\": 1\n    }\n  ],\n  \"ReturnUrl\": \"https://example.com/return\"\n}",
       "result": "GetXsollaPaymentTokenResponse",
       "resultExample": "{\n  \"code\": 200,\n  \"status\": \"OK\",\n  \"data\": {\n    \"ProviderToken\": \"token\",\n    \"OrderId\": \"123456789\"\n  }\n}",
       "errors": [

@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "version": "261204",
+    "version": "261211",
     "title": "PlayFab Economy API",
     "description": "API methods for managing the catalog. Inventory manages in-game assets for any given entity. API methods for managing the versioned catalogs.",
     "termsOfService": "https://playfab.com/terms/",
@@ -4804,14 +4804,9 @@
       }
     },
     "GetXsollaPaymentTokenRequest": {
-      "description": "The request to get an Xsolla payment token for an item",
+      "description": "The request to get an Xsolla payment token for one or more items",
       "type": "object",
       "properties": {
-        "Amount": {
-          "description": "The quantity of the item to purchase. (Default=1)",
-          "type": "number",
-          "x-actualtype": "int32"
-        },
         "CustomTags": {
           "description": "The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.).",
           "type": "object"
@@ -4822,10 +4817,12 @@
           "type": "object",
           "x-isclass": true
         },
-        "Item": {
-          "$ref": "#/definitions/InventoryItemReference",
-          "description": "The item to purchase, identified by its AlternateId. The Type is the marketplace alternate id type and the Value is the Xsolla SKU.",
-          "type": "object",
+        "Items": {
+          "description": "The items to purchase and their quantities.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/XsollaPaymentTokenItem"
+          },
           "x-isclass": true
         },
         "ReturnUrl": {
@@ -4834,16 +4831,20 @@
         }
       },
       "required": [
-        "Item"
+        "Items"
       ],
       "example": {
-        "Item": {
-          "AlternateId": {
-            "Type": "Xsolla",
-            "Value": "gold_pack_100"
+        "Items": [
+          {
+            "Item": {
+              "AlternateId": {
+                "Type": "Xsolla",
+                "Value": "gold_pack_100"
+              }
+            },
+            "Amount": 1
           }
-        },
-        "Amount": 1,
+        ],
         "ReturnUrl": "https://example.com/return"
       }
     },
@@ -7448,6 +7449,26 @@
           }
         }
       }
+    },
+    "XsollaPaymentTokenItem": {
+      "description": "An item and quantity to purchase through Xsolla",
+      "type": "object",
+      "properties": {
+        "Amount": {
+          "description": "The quantity of the item to purchase. (Default=1)",
+          "type": "number",
+          "x-actualtype": "int32"
+        },
+        "Item": {
+          "$ref": "#/definitions/InventoryItemReference",
+          "description": "The item to purchase, identified by its AlternateId. The Type is the marketplace alternate id type and the Value is the Xsolla SKU.",
+          "type": "object",
+          "x-isclass": true
+        }
+      },
+      "required": [
+        "Item"
+      ]
     }
   },
   "parameters": {
@@ -7641,7 +7662,7 @@
     "GetXsollaPaymentTokenRequest": {
       "name": "GetXsollaPaymentTokenRequest",
       "in": "body",
-      "description": "The request to get an Xsolla payment token for an item",
+      "description": "The request to get an Xsolla payment token for one or more items",
       "schema": {
         "$ref": "#/definitions/GetXsollaPaymentTokenRequest"
       }
